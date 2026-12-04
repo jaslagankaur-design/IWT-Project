@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond Scroll · Digital Detox & Focus Sanctuary</title>
+<link href="common.css" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F3;--surface:#fff;--ink:#1D2B27;--muted:#55645F;--line:#DCE3DD;--pine:#23463C;--pine-ink:#F6F7F3;--lamp:#E2A336;--soft:#FBF0D8;--rain:#4F6B78;--bad:#B5503C;
+--fh:'Lora',Georgia,serif;--fb:'Nunito Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141C19;--surface:#1D2824;--ink:#E9EFEA;--muted:#A5B3AC;--line:#2F3D38;--pine:#0F2520;--pine-ink:#E9EFEA;--lamp:#EDB649;--soft:#2B2519;--rain:#8FA9B6;--bad:#E08A76}}
+:root[data-theme="dark"]{--bg:#141C19;--surface:#1D2824;--ink:#E9EFEA;--muted:#A5B3AC;--line:#2F3D38;--pine:#0F2520;--pine-ink:#E9EFEA;--lamp:#EDB649;--soft:#2B2519;--rain:#8FA9B6;--bad:#E08A76}
+html{scroll-behavior:smooth;scroll-padding-top:70px}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 var(--fb)}
+h1,h2,h3{font-family:var(--fh);line-height:1.2;margin:0 0 .6rem}p{margin:0 0 1rem}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+/* Bootstrap-style grid shim: remove when real Bootstrap CSS is linked */
+.container{max-width:1120px;margin:0 auto;padding:0 1.25rem}.row{display:flex;flex-wrap:wrap;margin:0 -.7rem}.row>*{width:100%;padding:0 .7rem;margin-bottom:1.4rem}
+@media(min-width:768px){.col-md-6{width:50%}.col-md-4{width:33.333%}}
+nav{position:sticky;top:0;z-index:10;background:var(--pine);color:var(--pine-ink)}
+nav .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1.2rem;padding-block:.7rem}
+nav b{font-family:var(--fh)}nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;list-style:none;margin:0;padding:0}
+nav a{color:inherit;text-decoration:none;font-weight:600;font-size:.93rem;border-bottom:2px solid transparent;transition:border-color .2s}nav a:hover{border-color:var(--lamp)}
+section{padding:3.5rem 0}.head{max-width:60ch;margin-bottom:1.8rem}.head h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}.head p{color:var(--muted)}
+.hero{background:var(--pine);color:var(--pine-ink);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);max-width:12ch}.hero p{max-width:44ch;opacity:.9}
+.hero .row{align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:.6rem 1.3rem;border-radius:999px;background:var(--lamp);color:#1D2B27;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.sm{padding:.35rem .95rem;font-size:.92rem}.btn.alt{background:var(--pine);color:var(--pine-ink)}.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--rain);color:#fff}
+.breath{display:grid;place-items:center;min-height:300px}
+.orb{width:180px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--fh);font-weight:700;color:#1D2B27;
+background:radial-gradient(circle,#F3C566,var(--lamp));box-shadow:0 0 60px rgba(226,163,54,.5);animation:b 16s ease-in-out infinite}
+@keyframes b{0%{transform:scale(.7)}25%,50%{transform:scale(1.2)}75%,100%{transform:scale(.7)}}
+.box,.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem;height:100%;transition:transform .25s,border-color .25s}
+.box:hover,.card:hover{transform:translateY(-4px);border-color:var(--lamp)}.box h3{font-size:1.2rem}.box p{color:var(--muted);margin:0}
+.challenge{background:var(--soft);border-left:6px solid var(--lamp);border-radius:6px 14px 14px 6px;padding:1.2rem 1.5rem;margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;padding:.4rem 1rem;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--lamp)}.chip[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+.card{display:flex;flex-direction:column}.card .ic{font-size:2rem}.card p{color:var(--muted);font-size:.98rem}.card .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.card .f b{color:var(--rain)}.tag{font-size:.85rem;font-weight:700;color:var(--muted)}
+.vs{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vs th,.vs td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.vs tr:last-child td{border:0}
+.vs th{background:var(--pine);color:var(--pine-ink);font-family:var(--fh)}.vs td:nth-child(2){color:var(--bad)}.vs td:nth-child(3){color:var(--pine);font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .vs td:nth-child(3){color:var(--lamp)}}:root[data-theme="dark"] .vs td:nth-child(3){color:var(--lamp)}
+.wide{overflow-x:auto}
+.xpbox{background:var(--pine);color:var(--pine-ink);border-radius:16px;padding:1.6rem;margin-bottom:1.6rem}
+.xpnum{font-family:var(--fh);font-size:2.6rem;font-weight:700;color:var(--lamp);line-height:1}
+.bar{height:16px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:1rem 0}.bar i{display:block;height:100%;width:0;background:var(--lamp);border-radius:99px;transition:width .6s}
+.manual{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.manual input{width:110px;font:inherit;padding:.5rem .8rem;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.ms{position:relative}.ms.locked{opacity:.65}.lock{font-weight:700;color:var(--muted)}.ms.open{border-color:var(--lamp)}.ms.open .lock{color:var(--rain)}
+.ms ol{padding-left:1.2rem;margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+.quote{font-family:var(--fh);font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);max-width:28ch;min-height:4.2em;margin:0 0 1rem}
+.band{background:var(--soft)}.res{margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);font-weight:700;color:var(--rain)}
+footer{background:var(--pine);color:var(--pine-ink);text-align:center;padding:2rem 1rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* FLIP CARDS, NOTEBOOK */
+:root{--glow:226,163,54;--rose:#F6DDD6;--accent:#F3D9A0;--panel:#FFFDF6;--deep:#23463C;--hand:'Caveat','Comic Sans MS',cursive;--ruled:#cfd8c4;--tbg:rgba(255,255,255,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--rose:#3A2B2A;--accent:#3B3320;--panel:#1D2824;--ruled:#2F3D38;--tbg:rgba(0,0,0,.25);--deep:#8FA9B6}}
+:root[data-theme="dark"]{--rose:#3A2B2A;--accent:#3B3320;--panel:#1D2824;--ruled:#2F3D38;--tbg:rgba(0,0,0,.25);--deep:#8FA9B6}
+.sw{position:absolute;opacity:0;width:1px;height:1px}
+.sw:focus-visible + .flip .flipper{outline:3px solid var(--lamp);outline-offset:3px}
+.flip{display:block;height:150px;perspective:900px;cursor:pointer}
+.flipper{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.sw:checked + .flip .flipper{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.rear{transform:rotateY(180deg)}
+.paper-lines{background:repeating-linear-gradient(var(--panel) 0 31px,var(--ruled) 31px 32px);border-left:5px solid #e3a3a3}
+textarea{width:100%;min-height:96px;margin:4px 0 16px;padding:4px 10px;font-family:var(--hand);font-size:1.3rem;line-height:32px;color:var(--ink);background:var(--tbg);border:2px solid var(--deep);border-radius:8px;transition:.3s}
+textarea:hover{box-shadow:0 0 10px rgba(var(--glow),.7)}
+
+/* PAUSE TAPE */
+:root{--sun:#F2C14E}
+.reels{display:flex;justify-content:space-around;background:#1f2d24;border-radius:80px;padding:18px;margin:16px 0}
+.reel{width:90px;height:90px;border-radius:50%;border:12px dashed #F3D9A0;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pz:checked ~ .row .reel{animation-play-state:paused;border-color:var(--sun)}
+.on-play,.on-pause,.b-stop,.b-start{display:none}
+#pz:not(:checked) ~ .row .on-play,#pz:checked ~ .row .on-pause,#bz:not(:checked) ~ .row .b-stop,#bz:checked ~ .row .b-start{display:inline}
+.tape .orb{position:relative;width:150px;height:150px;margin:25px auto;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#1D2B27;
+  background:radial-gradient(circle at 30% 30%,#fff,#F3D9A0);box-shadow:0 0 45px rgba(var(--glow),.6);animation:breathe 12s ease-in-out infinite}
+.tape .orb span{grid-area:1/1;opacity:0}
+.tape .orb .w1{animation:w1 12s step-end infinite}.tape .orb .w2{animation:w2 12s step-end infinite}.tape .orb .w3{animation:w3 12s step-end infinite}
+@keyframes breathe{0%{transform:scale(.8)}33.33%,66.66%{transform:scale(1.2)}100%{transform:scale(.8)}}
+@keyframes w1{0%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes w2{0%{opacity:0}33.33%{opacity:1}66.66%,100%{opacity:0}}
+@keyframes w3{0%{opacity:0}66.66%{opacity:1}100%{opacity:0}}
+#bz:checked ~ .row .orb,#bz:checked ~ .row .orb span{animation-play-state:paused}
+.tape .sw:focus-visible ~ .row .btn{outline:3px solid var(--lamp);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.tape .orb .w1{opacity:1!important}}
+
+/* SAGE MORNING BACKGROUND */
+:root{--bg1:#e8ede3;--bg2:#d6dfd1;--accent:#8fae8b;--deep:#5f7d63;--sun:#ffe08a;--rose:#fecaca;--glow:111,160,105}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#3B3320;--deep:#8FA9B6;--rose:#3A2B2A}}
+:root[data-theme="dark"]{--accent:#3B3320;--deep:#8FA9B6;--rose:#3A2B2A}
+nav,main,footer{position:relative;z-index:1}
+
+/* SAGE MORNING, PROPER */
+:root{--surface:#f8f6ef;--line:#cdd8c8;--navbg:rgba(232,237,227,.85);--navink:#2f3e34}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navbg:rgba(15,37,32,.85);--navink:#E9EFEA}}
+:root[data-theme="dark"]{--navbg:rgba(15,37,32,.85);--navink:#E9EFEA}
+nav{position:sticky;top:0;z-index:10;background:var(--navbg);color:var(--navink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero{width:calc(100% - 32px);max-width:1160px;margin:18px auto 0;border-radius:22px;box-shadow:10px 12px 0 rgba(60,80,65,.14)}
+.band{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+footer{background:var(--navbg);color:var(--navink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.box,.card{box-shadow:6px 8px 0 rgba(60,80,65,.12)}
+.box:hover,.card:hover{box-shadow:0 0 0 2px rgba(var(--glow),.55),0 0 14px rgba(var(--glow),.5)}
+.card.ms:hover{transform:none;border-color:var(--line);box-shadow:6px 8px 0 rgba(60,80,65,.12)}
+.card.ms.open:hover{border-color:var(--lamp)}
+</style>
+</head>
+<body>
+<nav><div class="container"><b style="font-family:var(--fh);font-size:1.6rem;font-style:italic">Your Digital Detox &amp; Focus Sanctuary</b><ul>
+<li><a href="#home">Home</a></li><li><a href="#menu">Dopamine Menu</a></li><li><a href="#versus">Digital vs Offline</a></li><li><a href="#xp">XP &amp; Rewards</a></li><li><a href="#stories">Stories</a></li></ul></div></nav>
+
+<main>
+<!-- HOME -->
+<section class="hero" id="home"><div class="container"><div class="row">
+<div class="col-md-6"><h1>Look up. Breathe out.</h1>
+<p>Your phone is a wonderful tool. But somewhere between “just checking one thing” and “where did the last two hours go?”, it quietly started using you. Beyond Scroll is a calm corner of the internet that wants you to leave it: small, joyful, offline things to do, and a gentle push to get your focus back.</p>
+<a class="btn" href="#menu">Pick an offline activity</a></div>
+<div class="col-md-6 breath"><div><div class="orb" aria-hidden="true"></div></div>
+</div></div></div></section>
+
+<section><div class="container">
+<div class="head"><h2>Your time is the most valuable thing you own</h2><p>Every app on your phone is designed to keep you a little longer. Beyond Scroll is designed to give your time back. Here is what changes when you take it back.</p></div>
+<div class="row">
+<div class="col-md-4"><div class="box"><h3>Your focus returns</h3><p>Without constant notifications, you can finally stay with one thing, a chapter, a project or a conversation, from start to finish.</p></div></div>
+<div class="col-md-4"><div class="box"><h3>Your nights get quieter</h3><p>When the screen goes away before bed, falling asleep gets easier and mornings feel lighter.</p></div></div>
+<div class="col-md-4"><div class="box"><h3>Your mood gets lighter</h3><p>Less comparing your life to everyone else’s highlights leaves more room to enjoy your own. Your days even feel longer.</p></div></div></div>
+</div></section>
+
+<!-- DOPAMINE MENU -->
+<section id="menu" class="band"><div class="container">
+<div class="head"><p>Think of this as a restaurant menu for your brain. Next time you reach for your phone out of habit, pick something here, enjoy it and add the XP to your total in XP &amp; Rewards.</p></div>
+<div class="chips" role="group" aria-label="Filter by time">
+<button class="chip" data-f="all" aria-pressed="true">All</button></div>
+<div class="row" id="cards"></div></div></section>
+
+<!-- DIGITAL VS OFFLINE -->
+<section id="versus"><div class="container">
+<div class="head"><h2>Same hour. Very different feeling.</h2><p>An hour is an hour. But how you spend it decides how you feel afterwards. Which hour would you rather have?</p></div>
+<div class="wide"><table class="vs"><thead><tr><th>Area</th><th>Endless scrolling</th><th>Offline time</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Attention breaks every few seconds</td><td>Deep, steady concentration</td></tr>
+<tr><td>Energy</td><td>Tired and drained afterwards</td><td>Refreshed and active</td></tr>
+<tr><td>Sleep</td><td>Late nights, restless sleep</td><td>Easier, deeper rest</td></tr>
+<tr><td>Mood</td><td>Comparison and worry</td><td>Calm and satisfied</td></tr>
+<tr><td>Memory</td><td>Little remains after an hour</td><td>You remember what you did</td></tr>
+<tr><td>Relationships</td><td>Chatting with a screen</td><td>Real conversations</td></tr></tbody></table></div></div></section>
+
+<!-- XP -->
+<section id="xp" class="band"><div class="container">
+<div class="head"><h2>Turn good habits into a game you want to win</h2><p>Every offline activity earns XP: 5 XP for 5 minutes, 20 XP for 30 minutes, 50 XP for 2 hours. Watch your points grow and unlock guided detox plans. Did something offline that is not on the menu? Add the points yourself.</p></div>
+<div class="row" id="ms"></div></div></section>
+
+<section id="fun"><div class="container"><div class="head"><h2>Flip for a thought</h2><p>Tap a card to see the other side.</p></div><div class="row"><div class="col-md-4"><input type="checkbox" class="sw" id="f1" aria-label="Flip card 1"><label class="flip" for="f1"><span class="flipper"><span class="face">Your thumb called.</span><span class="face rear">It wants a day off.</span></span></label></div><div class="col-md-4"><input type="checkbox" class="sw" id="f2" aria-label="Flip card 2"><label class="flip" for="f2"><span class="flipper"><span class="face">Plot twist:</span><span class="face rear">The best content is outside your window.</span></span></label></div><div class="col-md-4"><input type="checkbox" class="sw" id="f3" aria-label="Flip card 3"><label class="flip" for="f3"><span class="flipper"><span class="face">Likes fade.</span><span class="face rear">Memories stay.</span></span></label></div></div></div></section>
+
+<!-- STORIES -->
+<section id="stories"><div class="container">
+<div class="challenge" style="margin-top:1rem"><p class="quote" id="q" aria-live="polite"></p><button class="btn alt" id="nq">Show another thought</button></div>
+<div class="paper-lines" style="padding:1rem 1.2rem;border-radius:10px;margin-top:1.5rem;line-height:32px"><h3 style="line-height:32px">Your story comes next</h3><label for="story" style="display:block">Write what you tried and how it felt.</label><textarea id="story" placeholder="Today I put my phone down and…"></textarea></div>
+</div></section>
+<section id="exit"><div class="container pass-box">
+<div class="head"><h2>Your exit pass</h2><p>Pick a ticket out of the scroll and get one small mission.</p></div>
+<input type="radio" class="sw" name="pass" id="t1" aria-label="Ticket 1: Read"><input type="radio" class="sw" name="pass" id="t2" aria-label="Ticket 2: Walk"><input type="radio" class="sw" name="pass" id="t3" aria-label="Ticket 3: Eat"><input type="radio" class="sw" name="pass" id="t4" aria-label="Ticket 4: Call">
+<div class="row"><div class="col-md-3"><label class="ticket" for="t1">📖<span>Read</span></label></div><div class="col-md-3"><label class="ticket" for="t2">🚶<span>Walk</span></label></div><div class="col-md-3"><label class="ticket" for="t3">🍽️<span>Eat</span></label></div><div class="col-md-3"><label class="ticket" for="t4">📞<span>Call</span></label></div></div>
+<p class="mission mi1">Read five pages of a real book.</p><p class="mission mi2">Take a 5-minute walk with no screen.</p><p class="mission mi3">Enjoy your next meal phone-free.</p><p class="mission mi4">Call a friend instead of texting.</p>
+<p class="mission-empty">Pick a ticket to get today’s mission.</p>
+<p class="stamp">✔ Pass stamped. Go enjoy it!</p>
+</div></section>
+</main>
+<footer>Beyond Scroll · Digital Detox &amp; Focus Sanctuary<br><small>Reconnect with the world beyond your screen.</small></footer>
+
+<script>
+var A=[];
+var XP={5:5,30:20,120:50},PL=[[4,100,["Phone-free evening meal","30 minutes of reading","Walk with no earphones","Phone out of the bedroom"]],[5,150,["Phone-free morning hour","Journal for 10 minutes","Cook something new","Call a friend, do not text","Early night, no screen"]],[6,200,["No social media until noon","Study in 25-minute blocks","Evening walk","Board game or sketching","Digital sunset at 9 pm","Plan tomorrow on paper"]],[7,300,["Full phone-free morning","Nature outing","Read 40 pages","Learn a small skill offline","Meet someone in person","Screen-free night routine","Reflect on how you feel"]],[8,400,[]]];
+var QS=["Attention is the most generous thing you can give yourself.","You don’t need a better phone. You need a longer pause.","The quiet you are looking for is not in your feed.","Small offline moments add up to a calmer life.","Today, be where your feet are."];
+var xp=0,done={};try{xp=+localStorage.getItem("bs_xp")||0;done=JSON.parse(localStorage.getItem("bs_done")||"{}")}catch(e){}
+function $(i){return document.getElementById(i)}
+function save(){try{localStorage.setItem("bs_xp",xp);localStorage.setItem("bs_done",JSON.stringify(done))}catch(e){}}
+function ms(){var h="",nxt=null;PL.forEach(function(p){var o=xp>=p[1];if(!o&&!nxt)nxt=p;
+h+='<div class="col-md-6"><div class="card ms '+(o?'open':'locked')+'"><span class="lock">'+(o?'✅ Unlocked':'🔒 Needs '+p[1]+' XP')+'</span><h3>The '+p[0]+'-day '+({4:'Reset',5:'Refresh',6:'Focus',7:'Champion',8:'Unplugged Legend'})[p[0]]+'</h3>'+
+(o?'<p>'+({4:"A gentle first step.",5:"Build real momentum.",6:"Sharpen your mind.",7:"The full transformation.",8:"You have gone beyond the scroll."})[p[0]]+' Plan unlocked!</p>':'<p>Keep earning XP to unlock this plan.</p>')+'</div></div>'});
+$("ms").innerHTML=h;}
+function cards(f){var h="";A.forEach(function(a,i){if(f!=="all"&&+f!==a[3]&&!(f==="5"&&a[3]===5))if(+f!==a[3])return;var x=XP[a[3]],d=done[i];
+h+='<div class="col-md-4"><div class="card"><span class="ic" aria-hidden="true">'+a[0]+'</span><span class="tag">'+(a[3]===120?"2 hours":a[3]+" minutes")+'</span><h3>'+a[1]+'</h3><p>'+a[2]+'</p><div class="f"><b>+'+x+' XP</b></div></div></div>'});
+$("cards").innerHTML=h}
+var cur="all";cards(cur);ms();
+$("cards").addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(!b)return;var i=b.dataset.i,x=XP[A[i][3]];if(done[i]){delete done[i];xp=Math.max(0,xp-x)}else{done[i]=1;xp+=x}save();cards(cur);ms()});
+document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){document.querySelectorAll(".chip").forEach(function(k){k.setAttribute("aria-pressed","false")});c.setAttribute("aria-pressed","true");cur=c.dataset.f;cards(cur)}});
+var qi=0;$("q").textContent=QS[0];$("nq").onclick=function(){qi=(qi+1)%QS.length;$("q").textContent=QS[qi]};
+</script>
+</body>
+</html>
