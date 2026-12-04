@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pause Tape</title>
+<link href="common.css" rel="stylesheet">
+<link href="pause-exit.css" rel="stylesheet">
+<style>
+:root{--bgtop:#f4f3ea;--bg1:#e8ede3;--bg2:#d6dfd1;--ink:#2f3e34;--accent:#8fae8b;--sun:#ffe08a;--glow:111,160,105;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bgtop:#22302b;--bg1:#141C19;--bg2:#1D2824;--ink:#E9EFEA}}
+:root[data-theme="dark"]{--bgtop:#22302b;--bg1:#141C19;--bg2:#1D2824;--ink:#E9EFEA}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;padding:24px 16px;display:grid;place-items:center;text-align:center;color:var(--ink);
+  font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 50% 0,var(--bgtop),var(--bg1) 45%,var(--bg2)) fixed}
+main{position:relative;z-index:1;width:min(420px,100%)}
+
+/* hidden checkbox; the label works as the Pause button */
+.sw{position:absolute;opacity:0;width:1px;height:1px}
+
+/* PAUSE TAPE: two reels that spin by themselves */
+.reels{display:flex;justify-content:space-around;background:#1f2d24;border-radius:80px;padding:18px;margin:24px 0}
+.reel{width:90px;height:90px;border-radius:50%;border:12px dashed #bcd3b8;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sw:checked ~ .reels .reel{animation-play-state:paused;border-color:var(--sun)}
+
+/* Pause button */
+.btn{display:inline-block;font-weight:900;color:#2f3e34;background:var(--accent);border:3px solid var(--ink);border-radius:12px;
+  padding:9px 18px;cursor:pointer;user-select:none;box-shadow:4px 4px 0 var(--ink);transition:.2s}
+.btn:hover{transform:translate(-2px,-3px);box-shadow:0 0 10px rgba(var(--glow),.9)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.sw:focus-visible ~ .btn{outline:3px solid #d4a017;outline-offset:3px}
+.on-play,.on-pause{display:none}
+.sw:not(:checked) ~ .btn .on-play,.sw:checked ~ .btn .on-pause{display:inline}
+
+/* line that appears after clicking Pause or Play */
+.msg{min-height:2.4em;margin:22px 0 0;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:1.25rem;font-weight:700}
+.msg.show{animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+  <h1>Press pause</h1>
+  <p>Your day does not have to play non-stop. Pause the tape and take a moment.</p>
+
+  <input type="checkbox" class="sw" id="pause" aria-label="Pause the tape">
+
+  <div class="reels" aria-hidden="true">
+    <div class="reel"></div>
+    <div class="reel"></div>
+  </div>
+
+  <label class="btn" for="pause">
+    <span class="on-play">⏸ Pause the tape</span>
+    <span class="on-pause">▶ Play the tape</span>
+  </label>
+
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</main>
+
+<script>
+  var box = document.getElementById('pause');
+  var msg = document.getElementById('msg');
+
+  // lines shown when you press Pause
+  var pauseLines = [
+    'Paused. Take a deep breath, you are right here.',
+    'Nothing to scroll. Nothing to chase.',
+    'Your phone can wait. This moment cannot.'
+  ];
+  // lines shown when you press Play
+  var playLines = [
+    'Playing again. Carry this calm with you.',
