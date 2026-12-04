@@ -1,0 +1,40 @@
+/* =====================================================================
+   6. HOME: SCROLL STORY (things rise into view while you scroll)
+   ===================================================================== */
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.1}
+.hero em{font-style:normal;font-family:var(--hand);color:var(--deep)}
+.hero p{max-width:640px}
+.cue{margin-top:30px;color:var(--deep);font-weight:800;text-align:center}
+.cue span{display:block;font-size:2rem;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+.step{min-height:62vh;padding:30px 0}
+.num{font-weight:900;color:var(--deep)}
+.ending{text-align:center;padding:60px 0 20px}
+@supports (animation-timeline:view()){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+}
+/* Scroll reveal on EVERY page: items rise into view as you scroll down */
+@supports (animation-timeline:view()){
+  .view .line,.view .reward,.view .stickie,.view .flip,.view .polaroid,.view .ticket,.view .next,.view h3,.view li,.view textarea,.view .sheet > :nth-child(n+4){
+    animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+}
+.next{text-align:center;margin-top:max(22vh,130px);padding:28px 10px 10px}
+.next p{font-family:var(--hand);font-size:1.3rem;margin-bottom:10px}
+.view h2{transition:text-shadow .3s}.view h2:hover{text-shadow:0 0 14px rgba(var(--glow),.9)}
+.view li{transition:.25s}.view li:hover{transform:translateX(8px);text-shadow:0 0 8px rgba(var(--glow),.7)}
+.mission:hover,.quote:hover{text-shadow:0 0 12px rgba(var(--glow),.9)}
+/* Paper objects */
+.obj{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:14px;font-weight:800;color:var(--ink);text-decoration:none;
+  box-shadow:6px 9px 16px rgba(60,80,65,.25);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.5),box-shadow .35s}
+.obj:hover{color:var(--ink);transform:translateY(-12px) rotate(0) scale(1.06);box-shadow:0 14px 20px rgba(60,80,65,.3),0 0 14px rgba(var(--glow),.8)}
+.obj i{font-style:normal;font-size:2.8rem;line-height:1.2}
+.o-ticket{--r:-5deg;width:260px;height:140px;background:var(--sun);border-radius:12px}
+.o-menu{--r:-2deg;width:190px;height:230px;background:var(--panel);border:6px double var(--deep);border-radius:6px}
+.o-tape{--r:4deg;width:240px;height:150px;background:#a9c3ad;border:3px solid var(--ink);border-radius:14px}
+.o-jar{--r:3deg;width:160px;height:200px;border:3px solid var(--deep);border-radius:34px 34px 46px 46px;background:linear-gradient(to top,rgba(143,174,139,.8) 55%,rgba(255,255,255,.5) 55%)}
+.o-note{--r:6deg;width:170px;height:170px;background:#bbf7d0;font-family:var(--hand)}
+.o-polaroid{--r:-7deg;width:170px;height:190px;background:#fff;padding-bottom:26px}
+.o-card{--r:3deg;width:230px;height:140px;border-radius:14px;background:linear-gradient(105deg,var(--rose) 50%,var(--accent) 50%)}
+.o-book{--r:-3deg;width:170px;height:210px;border-radius:6px 18px 18px 6px;background:var(--sky);border-left:18px solid var(--deep)}

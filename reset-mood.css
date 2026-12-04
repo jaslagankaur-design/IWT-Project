@@ -1,0 +1,33 @@
+/* =====================================================================
+   9. DAILY RESET (sticky notes) AND STATUS BAR
+   ===================================================================== */
+.notes{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:20px 0}
+.stickie{width:190px;min-height:150px;display:grid;place-items:center;text-align:center;padding:16px;font-family:var(--hand);font-weight:700;background:var(--sun);
+  box-shadow:5px 8px 12px rgba(0,0,0,.2);transform:rotate(-3deg);transition:.3s;position:relative}
+.stickie:nth-child(even){transform:rotate(3deg);background:var(--sky)}
+.stickie:nth-child(3n){background:#bbf7d0}
+.stickie:hover{transform:scale(1.07) rotate(0);box-shadow:0 0 14px rgba(var(--glow),.8)}
+.stickie input{position:absolute;opacity:0}
+.stickie:has(input:checked) span{text-decoration:line-through;opacity:.55}
+.stickie:has(input:checked) span::after{content:" ✅";display:block}
+.chk:checked{counter-increment:done 20}
+.status{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:14px;padding:8px 18px;border-radius:40px;font-weight:800;font-size:.85rem;
+  background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.focus-out::after{content:counter(done) "%"}
+.battery{display:flex;gap:3px;padding:2px;border:2px solid var(--ink);border-radius:5px}
+.seg{display:block;width:12px;height:12px;border-radius:2px;background:#d9e2d3;transition:.4s}
+body:has(.c1:checked) .seg:nth-child(1),body:has(.c2:checked) .seg:nth-child(2),body:has(.c3:checked) .seg:nth-child(3),
+body:has(.c4:checked) .seg:nth-child(4),body:has(.c5:checked) .seg:nth-child(5){background:var(--deep)}
+.xp-bar::after{content:counter(xp)}
+
+/* =====================================================================
+   10. MOOD POLAROIDS
+   ===================================================================== */
+.polaroid{display:block;width:150px;background:#fff;padding:10px 10px 14px;font-family:var(--hand);font-weight:700;text-align:center;box-shadow:5px 8px 14px rgba(0,0,0,.22);transform:rotate(-3deg);transition:.3s}
+.col-6:nth-child(even) .polaroid{transform:rotate(3deg)}
+.polaroid b{display:grid;place-items:center;height:100px;font-size:3rem;margin-bottom:8px}
+.polaroid:hover,#m1:checked ~ .row label[for=m1],#m2:checked ~ .row label[for=m2],#m3:checked ~ .row label[for=m3],#m4:checked ~ .row label[for=m4]{transform:translateY(-8px) scale(1.07);box-shadow:0 0 14px rgba(var(--glow),.9)}
+.quote{display:none;font-family:var(--hand);font-size:1.35rem;text-align:center;margin-top:28px}
+.quote-empty{text-align:center;margin-top:28px;font-family:var(--hand)}
+#m1:checked ~ .q1,#m2:checked ~ .q2,#m3:checked ~ .q3,#m4:checked ~ .q4{display:block;animation:up .5s}
+.mood-box:has(.sw:checked) .quote-empty{display:none}

@@ -1,0 +1,22 @@
+/* =====================================================================
+   8. DOPAMINE MENU + XP (CSS counters)
+   ===================================================================== */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs label{border:2px solid var(--ink);border-radius:20px;padding:5px 14px;font-weight:800;transition:.25s}
+.tabs label:hover{box-shadow:0 0 10px rgba(var(--glow),.8)}
+#f-all:checked ~ .tabs label[for=f-all],#f5:checked ~ .tabs label[for=f5],#f30:checked ~ .tabs label[for=f30],#f120:checked ~ .tabs label[for=f120]{background:var(--ink);color:var(--accent)}
+.line{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:2px dotted var(--deep);border-radius:8px;transition:.25s}
+.line:hover{background:#dfe9d6;transform:translateX(8px);box-shadow:0 0 10px rgba(var(--glow),.6)}
+.line input,.stickie input{width:22px;height:22px;accent-color:var(--deep);flex-shrink:0}
+.line span{flex:1}
+.line:has(input:checked){background:#d3e2cc}
+.line:has(input:checked) span{text-decoration:line-through;opacity:.65}
+.x10:checked{counter-increment:xp 10}.x30:checked{counter-increment:xp 30}.x100:checked{counter-increment:xp 100}
+/* the filter keeps the hidden ticks counted: visibility, not display:none */
+#f5:checked ~ .acts .line:not(.t5),#f30:checked ~ .acts .line:not(.t30),#f120:checked ~ .acts .line:not(.t120){visibility:hidden;position:absolute;width:1px;height:1px;overflow:hidden}
+.score{font-size:1.6rem;font-weight:900;margin:18px 0 8px}
+.xp-out::after{content:counter(xp) " / 420"}
+.reward{border:3px solid var(--ink);border-radius:12px;padding:12px 16px;margin-top:12px;background:#e3ebde;transition:.3s}
+.reward:hover{box-shadow:0 0 12px rgba(var(--glow),.8)}
+.reward[open]{background:var(--sun)}
+.reward summary{font-weight:800}

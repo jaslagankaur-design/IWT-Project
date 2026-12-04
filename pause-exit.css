@@ -1,0 +1,35 @@
+/* =====================================================================
+   5. PAUSE TAPE (starts by itself)
+   ===================================================================== */
+.reels{display:flex;justify-content:space-around;background:#1f2d24;border-radius:80px;padding:18px;margin:16px 0}
+.reel{width:90px;height:90px;border-radius:50%;border:12px dashed var(--accent);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pz:checked ~ .row .reel{animation-play-state:paused;border-color:var(--sun)}
+.on-play,.on-pause,.b-stop,.b-start{display:none}
+#pz:not(:checked) ~ .row .on-play,#pz:checked ~ .row .on-pause,#bz:not(:checked) ~ .row .b-stop,#bz:checked ~ .row .b-start{display:inline}
+.orb{position:relative;width:150px;height:150px;margin:25px auto;border-radius:50%;display:grid;place-items:center;font-weight:900;
+  background:radial-gradient(circle at 30% 30%,#fff,var(--accent));box-shadow:0 0 45px rgba(var(--glow),.6);animation:breathe 12s ease-in-out infinite}
+.orb span{grid-area:1/1;opacity:0}
+.orb .w1{animation:w1 12s step-end infinite}.orb .w2{animation:w2 12s step-end infinite}.orb .w3{animation:w3 12s step-end infinite}
+@keyframes breathe{0%{transform:scale(.8)}33.33%,66.66%{transform:scale(1.2)}100%{transform:scale(.8)}}
+@keyframes w1{0%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes w2{0%{opacity:0}33.33%{opacity:1}66.66%,100%{opacity:0}}
+@keyframes w3{0%{opacity:0}66.66%{opacity:1}100%{opacity:0}}
+#bz:checked ~ .row .orb,#bz:checked ~ .row .orb span{animation-play-state:paused}
+
+
+
+/* =====================================================================
+   7. EXIT PASS
+   ===================================================================== */
+.ticket{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100px;font-size:2rem;font-weight:800;background:var(--sun);
+  border:3px dashed var(--ink);border-radius:12px;transition:.3s;text-align:center}
+.ticket span{font-size:.9rem}
+.ticket:hover{transform:translateY(-6px) rotate(-2deg);box-shadow:0 0 12px rgba(var(--glow),.9)}
+.mission,.stamp,.mission-empty+.x{display:none}
+#t1:checked ~ .mi1,#t2:checked ~ .mi2,#t3:checked ~ .mi3,#t4:checked ~ .mi4{display:block;animation:up .5s}
+.mission{font-family:var(--hand);font-size:1.4rem;font-weight:700;text-align:center;margin:22px 0 6px}
+.pass-box:has(.sw:checked) .mission-empty{display:none}
+.pass-box:has(.sw:checked) .stamp{display:block;text-align:center;font-weight:900;color:var(--deep)}
+#t1:checked ~ .row label[for=t1],#t2:checked ~ .row label[for=t2],#t3:checked ~ .row label[for=t3],#t4:checked ~ .row label[for=t4]{background:#dce5cf;border-style:solid}
+.mission-empty{text-align:center;margin-top:20px}
