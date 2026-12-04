@@ -1,48 +1,782 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Beyond Scroll</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            font-family: "Segoe UI", sans-serif;
-            background: linear-gradient(135deg, #dce5d8, #f4f3ea);
-            color: #2f3e34;
-        }
-        a {
-            width: 260px;
-            padding: 14px;
-            text-align: center;
-            text-decoration: none;
-            color: #2f3e34;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid #8fae8b;
-            border-radius: 30px;
-            transition: 0.3s;
-        }
-        a:hover {
-            background: #8fae8b;
-            transform: translateY(-3px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Scroll | Digital Detox &amp; Focus Sanctuary</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. SAGE MORNING COLOURS & CUSTOM VARIABLES
+   ===================================================================== */
+:root{
+  --bg1:#e8ede3; --bg2:#d6dfd1;      /* page background */
+  --panel:#f8f6ef;                   /* light panels */
+  --ink:#2f3e34;                     /* main dark text */
+  --accent:#8fae8b;                  /* buttons and tags */
+  --deep:#5f7d63;                    /* darker green */
+  --sun:#ffe08a; --sky:#bfdbfe; --mint:#dce5cf; --rose:#fecaca;
+  --glow:111,160,105;                /* r,g,b of the hover glow */
+  --hand:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --pine:#23463C; --pine-ink:#F6F7F3; --lamp:#E2A336; --soft:#FBF0D8; --rain:#4F6B78; --bad:#B5503C;
+  --line:#cdd8c8; --muted:#55645F;
+}
+body{min-height:100vh;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;
+  background:radial-gradient(circle at 50% 0,#f4f3ea,var(--bg1) 45%,var(--bg2)) fixed;
+  counter-reset:done xp;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2744%27 height=%2744%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27%3E%3Cstop offset=%270%27 stop-color=%27%236fa069%27 stop-opacity=%27.6%27/%3E%3Cstop offset=%27.6%27 stop-color=%27%236fa069%27 stop-opacity=%27.28%27/%3E%3Cstop offset=%271%27 stop-color=%27%236fa069%27 stop-opacity=%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%2722%27 fill=%27url%28%23g%29%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%273.5%27 fill=%27%23fff%27 stroke=%27%232f3e34%27 stroke-width=%271.2%27/%3E%3C/svg%3E") 22 22,auto}
+a,button,label,summary,textarea{cursor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2744%27 height=%2744%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27%3E%3Cstop offset=%270%27 stop-color=%27%236fa069%27 stop-opacity=%27.6%27/%3E%3Cstop offset=%27.6%27 stop-color=%27%236fa069%27 stop-opacity=%27.28%27/%3E%3Cstop offset=%271%27 stop-color=%27%236fa069%27 stop-opacity=%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%2722%27 fill=%27url%28%23g%29%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%273.5%27 fill=%27%23fff%27 stroke=%27%232f3e34%27 stroke-width=%271.2%27/%3E%3C/svg%3E") 22 22,pointer}
+h1,h2,h3{font-weight:900;color:var(--ink)}
+a{color:inherit}
+
+/* =====================================================================
+   2. BACKGROUND: breathing light + falling leaves
+   ===================================================================== */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:70vw;height:55vh;border-radius:50%;filter:blur(80px);background:#fff8d6;animation:inhale 10s ease-in-out infinite}
+.bg i:nth-child(1){top:-10%;left:-15%}
+.bg i:nth-child(2){bottom:-10%;right:-15%;background:#a9c9a4;animation-delay:-5s}
+@keyframes inhale{0%,100%{transform:scale(.7);opacity:.3}50%{transform:scale(1.2);opacity:.75}}
+.leaves{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.leaf{position:absolute;top:-40px;opacity:.7;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}33%{transform:translate(35px,37vh) rotate(100deg)}66%{transform:translate(-25px,74vh) rotate(210deg)}100%{transform:translate(20px,112vh) rotate(330deg)}}
+
+/* =====================================================================
+   3. TOP BAR, TAGS AND BUTTONS
+   ===================================================================== */
+.topbar{z-index:20;background:rgba(232,237,227,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 4%;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(47,62,52,.1)}
+.topbar nav label{font-weight:700;font-size:.85rem;text-decoration:none;padding:4px 11px;border-radius:20px;transition:.25s;white-space:nowrap}
+.topbar nav label:hover{background:var(--accent);box-shadow:0 0 10px rgba(var(--glow),.8)}
+.tag{min-width:2.8em;min-height:1.9em;display:inline-block;padding:4px 14px;font-weight:800;font-size:.85rem;color:var(--ink);background:var(--accent);
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);transition:.25s;text-decoration:none}
+.tag:hover{transform:rotate(0) translateY(-3px);box-shadow:0 0 10px rgba(var(--glow),.9);color:var(--ink)}
+.tag.pill{border-radius:999px;transform:none}
+.tag.outline{background:transparent;border-color:var(--deep);box-shadow:none}
+.tag.sticky{background:var(--sun);font-family:var(--hand);transform:rotate(3deg)}
+.btn-tape{min-width:3.2em;text-align:center;display:inline-block;font-weight:900;color:var(--ink);background:var(--accent);border:3px solid var(--ink);border-radius:12px;
+  padding:9px 18px;box-shadow:4px 4px 0 var(--ink);transition:.2s;user-select:none;text-decoration:none}
+.btn-tape:hover{color:var(--ink);transform:translate(-2px,-3px);box-shadow:0 0 10px rgba(var(--glow),.9)}
+.btn-tape:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.back{display:inline-block;margin-bottom:16px;font-weight:800;text-decoration:none;border:2px solid var(--deep);border-radius:30px;padding:6px 18px;transition:.25s;background:rgba(248,246,239,.7)}
+.back:hover{background:var(--accent);box-shadow:0 0 10px rgba(var(--glow),.8)}
+.sw{position:absolute;opacity:0;width:1px;height:1px}
+.sw:focus-visible + label,.sw:focus-visible ~ .row label,.chk:focus-visible + span,.line input:focus-visible{outline:3px solid #d4a017;outline-offset:2px}
+
+/* =====================================================================
+   4. PAGES (CSS only): hidden radio buttons decide which page shows.
+      The Front Page (Home) shows when the website first opens.
+   ===================================================================== */
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.stage{position:relative;z-index:1;flex:1;min-height:0}
+.view{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;padding:22px 16px 100px;visibility:hidden;opacity:0;pointer-events:none}
+.view > *{max-width:1140px;margin-left:auto;margin-right:auto}
+.route{position:absolute;opacity:0;width:1px;height:1px}
+#p-home:checked ~ .stage #home,
+#p-tape:checked ~ .stage #tape,
+#p-menu:checked ~ .stage #menu,
+#p-mood:checked ~ .stage #mood,
+#p-versus:checked ~ .stage #versus,
+#p-rewards:checked ~ .stage #rewards,
+#p-stories:checked ~ .stage #stories,
+#p-pass:checked ~ .stage #pass{visibility:visible;opacity:1;pointer-events:auto;animation:up .7s both}
+@keyframes up{from{opacity:0;translate:0 40px}}
+.sheet{min-height:68vh;background:var(--panel);border-radius:22px;padding:clamp(20px,5vw,40px);box-shadow:10px 12px 0 rgba(60,80,65,.14);transition:box-shadow .35s;border:1px solid var(--line)}
+.sheet:hover{box-shadow:0 0 0 2px rgba(var(--glow),.55),0 0 14px rgba(var(--glow),.5)}
+.view .sheet > :nth-child(-n+3){animation:up .6s .15s backwards}
+.sheet > * + *{margin-top:clamp(14px,3vh,32px)}
+
+/* =====================================================================
+   5. FRONT PAGE (ABOUT / BEYOND SCROLL) STYLING
+   ===================================================================== */
+.front-hero{background:var(--pine);color:var(--pine-ink);border-radius:22px;padding:clamp(28px,5vw,56px);box-shadow:10px 12px 0 rgba(60,80,65,.18);text-align:center;margin-bottom:28px}
+.front-hero h1{color:var(--pine-ink);font-size:clamp(2.4rem,6vw,4rem);margin:.4rem 0 1rem}
+.front-hero p{max-width:60ch;margin:0 auto 1.5rem;opacity:.92;font-size:1.1rem}
+.step-badge{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:900;border:2px solid var(--ink);margin-bottom:10px}
+.feature-card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:22px;height:100%;box-shadow:6px 8px 0 rgba(60,80,65,.12);transition:.3s}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--deep);box-shadow:0 0 14px rgba(var(--glow),.5)}
+.team-pill{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:800;box-shadow:4px 4px 0 var(--ink);transition:.25s}
+.team-pill:hover{transform:translateY(-3px);background:var(--sun)}
+.team-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pine);color:var(--pine-ink);font-size:.85rem}
+
+/* =====================================================================
+   6. BREATHING GUIDE
+   ===================================================================== */
+.breath-orb{position:relative;width:160px;height:160px;margin:25px auto;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;color:#2f3e34;background:radial-gradient(circle at 30% 30%,#fff,#bcd3b8);
+  box-shadow:0 0 45px rgba(var(--glow),.6);animation:breathe 12s ease-in-out infinite}
+.breath-orb span{grid-area:1/1;opacity:0;font-size:1.15rem}
+.w1{animation:w1 12s step-end infinite}
+.w2{animation:w2 12s step-end infinite}
+.w3{animation:w3 12s step-end infinite}
+@keyframes breathe{0%{transform:scale(.8)}33.33%,66.66%{transform:scale(1.2)}100%{transform:scale(.8)}}
+@keyframes w1{0%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes w2{0%{opacity:0}33.33%{opacity:1}66.66%,100%{opacity:0}}
+@keyframes w3{0%{opacity:0}66.66%{opacity:1}100%{opacity:0}}
+
+.on-pause,.on-play{display:none}
+#pause:not(:checked) ~ .btn-tape .on-play,#pause:checked ~ .btn-tape .on-pause{display:inline}
+#pause:checked ~ .breath-orb,#pause:checked ~ .breath-orb span{animation-play-state:paused}
+
+/* =====================================================================
+   7. MOOD CHECK-IN POLAROIDS
+   ===================================================================== */
+#mood .sheet{background:rgba(248,246,239,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.polaroid{display:block;width:150px;background:#fff;padding:10px 10px 14px;font-family:var(--hand);font-weight:700;text-align:center;box-shadow:5px 8px 14px rgba(0,0,0,.22);transform:rotate(-3deg);transition:.3s}
+.col-6:nth-child(even) .polaroid{transform:rotate(3deg)}
+.polaroid b{display:grid;place-items:center;height:100px;font-size:3rem;margin-bottom:8px}
+.polaroid:hover,#m1:checked ~ .row label[for=m1],#m2:checked ~ .row label[for=m2],#m3:checked ~ .row label[for=m3],#m4:checked ~ .row label[for=m4]{transform:translateY(-8px) scale(1.07);box-shadow:0 0 14px rgba(var(--glow),.9)}
+.quote{display:none;font-family:var(--hand);font-size:1.35rem;text-align:center;margin-top:28px;font-weight:700}
+.quote-empty{text-align:center;margin-top:28px;font-family:var(--hand);font-size:1.15rem;color:var(--muted)}
+.mood-box:has(.sw:checked) .quote{display:block}
+.quote.pop{animation:up .5s}
+.mood-box:has(.sw:checked) .quote-empty{display:none}
+
+.mood-sun  b{background:var(--sun)}
+.mood-sky  b{background:var(--sky)}
+.mood-mint b{background:var(--mint)}
+.mood-rose b{background:var(--rose)}
+
+/* =====================================================================
+   8. CONTENT SECTIONS (DOPAMINE MENU, VS TABLE, XP, STORIES, EXIT PASS)
+   ===================================================================== */
+.box,.card-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;height:100%;box-shadow:6px 8px 0 rgba(60,80,65,.12);transition:transform .25s,border-color .25s}
+.box:hover,.card-item:hover{transform:translateY(-4px);border-color:var(--lamp);box-shadow:0 0 0 2px rgba(var(--glow),.55),0 0 14px rgba(var(--glow),.5)}
+.card-item{display:flex;flex-direction:column}
+.card-item .ic{font-size:2rem;margin-bottom:4px}
+.card-item p{color:var(--muted);font-size:.98rem}
+.card-item .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding-top:10px;border-top:1px dashed var(--line)}
+.card-item .f b{color:var(--rain)}
+.time-tag{font-size:.82rem;font-weight:800;color:var(--deep);text-transform:uppercase;letter-spacing:.5px}
+
+/* Filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.chip{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;padding:.4rem 1.1rem;border-radius:999px;transition:.2s}
+.chip:hover{border-color:var(--deep);background:var(--mint)}
+.chip[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+
+/* Digital vs Offline Table */
+.vs{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.vs th,.vs td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.vs tr:last-child td{border:0}
+.vs th{background:var(--pine);color:var(--pine-ink);font-weight:800}
+.vs td:nth-child(2){color:var(--bad)}
+.vs td:nth-child(3){color:var(--pine);font-weight:700}
+
+/* XP & Milestones */
+.ms{position:relative}
+.ms.locked{opacity:.72;background:#f2f4ef}
+.lock{font-weight:800;color:var(--muted);display:block;margin-bottom:6px}
+.ms.open{border:2px solid var(--lamp);background:#fffdf7}
+.ms.open .lock{color:var(--rain)}
+.ms ol{padding-left:1.2rem;margin:.6rem 0 0;color:var(--ink);font-size:.95rem}
+
+/* Flip Cards & Notebook */
+.flip{display:block;height:150px;perspective:900px}
+.flipper{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s;border-radius:14px}
+.flip:hover .flipper{box-shadow:0 0 12px rgba(var(--glow),.9)}
+.sw:checked + .flip .flipper{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;border:3px solid var(--ink);border-radius:14px;
+  background:var(--rose);font-weight:800;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.rear{background:var(--accent);transform:rotateY(180deg)}
+.paper-lines{background:repeating-linear-gradient(var(--panel) 0 31px,#cfd8c4 31px 32px);border-left:5px solid #e3a3a3}
+textarea{width:100%;min-height:96px;margin:4px 0 12px;padding:4px 10px;font-family:var(--hand);font-size:1.2rem;line-height:32px;color:var(--ink);background:rgba(255,255,255,.65);border:2px solid var(--deep);border-radius:8px;transition:.3s}
+textarea:hover{box-shadow:0 0 10px rgba(var(--glow),.7)}
+
+/* Quote Challenge Box */
+.challenge{background:var(--soft);border-left:6px solid var(--lamp);border-radius:8px 14px 14px 8px;padding:1.2rem 1.5rem}
+.quote-text{font-style:italic;font-size:1.3rem;font-weight:700;min-height:2.8em;margin-bottom:.8rem;color:var(--pine)}
+
+/* Exit Pass Tickets */
+.ticket{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:105px;font-size:2rem;font-weight:800;background:var(--sun);
+  border:3px dashed var(--ink);border-radius:12px;transition:.3s;text-align:center}
+.ticket span{font-size:.95rem}
+.ticket:hover{transform:translateY(-6px) rotate(-2deg);box-shadow:0 0 12px rgba(var(--glow),.9)}
+.mission,.stamp{display:none}
+#t1:checked ~ .mi1,#t2:checked ~ .mi2,#t3:checked ~ .mi3,#t4:checked ~ .mi4{display:block;animation:up .5s}
+.mission{font-family:var(--hand);font-size:1.45rem;font-weight:700;text-align:center;margin:22px 0 6px}
+.pass-box:has(.sw:checked) .mission-empty{display:none}
+.pass-box:has(.sw:checked) .stamp{display:block;text-align:center;font-weight:900;color:var(--deep)}
+#t1:checked ~ .row label[for=t1],#t2:checked ~ .row label[for=t2],#t3:checked ~ .row label[for=t3],#t4:checked ~ .row label[for=t4]{background:#dce5cf;border-style:solid}
+.mission-empty{text-align:center;margin-top:20px;color:var(--muted);font-weight:700}
+
+/* Bottom Status Bar */
+.status{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:14px;padding:8px 20px;border-radius:40px;font-weight:800;font-size:.9rem;
+  background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+
+.next{text-align:center;margin-top:36px;padding:20px 10px 10px}
+.next p{font-family:var(--hand);font-size:1.3rem;margin-bottom:10px}
+
+@media (max-width:576px){.topbar{justify-content:center}.status{font-size:.8rem;gap:10px;padding:6px 14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w1{opacity:1!important}.bg i{opacity:.45;transform:scale(1)}.leaf{display:none}}
+</style>
 </head>
 <body>
-    <h1>Beyond Scroll</h1>
 
-    <a href="delta53.html">Home</a>
-    <a href="beyondscroll.html">About</a>
-    <a href="pauseexit.html">Pause &amp; Exit Pass</a>
-    <a href="breathing.html">Breathing</a>
-    <a href="reset-mood.html">Reset &amp; Mood</a>
-    <a href="iwt-20pro.html">Dopamine Menu</a>
+<!-- PAGE SWITCHES (Front page #p-home is checked by default) -->
+<input class="route" type="radio" name="page" id="p-home" checked>
+<input class="route" type="radio" name="page" id="p-tape">
+<input class="route" type="radio" name="page" id="p-menu">
+<input class="route" type="radio" name="page" id="p-mood">
+<input class="route" type="radio" name="page" id="p-versus">
+<input class="route" type="radio" name="page" id="p-rewards">
+<input class="route" type="radio" name="page" id="p-stories">
+<input class="route" type="radio" name="page" id="p-pass">
+
+<!-- BACKGROUND: breathing light + falling leaves layer -->
+<div class="bg" aria-hidden="true">
+  <i></i><i></i>
+</div>
+<div class="leaves" aria-hidden="true"></div>
+
+<!-- NAVIGATION BAR -->
+<header class="topbar">
+  <label class="tag" for="p-home">🌿 Beyond Scroll</label>
+  <nav class="d-flex flex-wrap justify-content-center gap-1" aria-label="Pages">
+    <label for="p-home">Home</label>
+    <label for="p-tape">1-Min Breather</label>
+    <label for="p-menu">Dopamine Menu</label>
+    <label for="p-mood">Mood Check-in</label>
+    <label for="p-versus">Digital vs Offline</label>
+    <label for="p-rewards">XP &amp; Rewards</label>
+    <label for="p-stories">Stories &amp; Flips</label>
+    <label for="p-pass">Exit Pass</label>
+  </nav>
+</header>
+
+<main class="stage">
+
+<!-- ================= 1. FRONT PAGE ================= -->
+<section class="view" id="home">
+  <div class="front-hero">
+    <span class="tag sticky">Digital Detox &amp; Focus Sanctuary</span>
+    <h1>Beyond Scroll</h1>
+    <p>
+      A Digital Detox &amp; Focus Sanctuary built to help you reclaim your attention, calm your mind, and rediscover life outside the feed.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <label class="btn-tape" for="p-tape">Take a 1-Minute Breather →</label>
+      <label class="btn-tape" style="background:var(--sun)" for="p-menu">Explore Dopamine Menu</label>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <!-- Welcome Section -->
+    <div class="challenge">
+      <span class="tag pill mb-2">WELCOME!</span>
+      <p class="mb-0" style="font-size:1.08rem">
+        Ever opened your phone to "check one quick thing" and suddenly lost two hours? You're not alone—modern apps are literally designed to trap your attention. <strong>Beyond Scroll</strong> is your cozy corner of the internet to hit pause, clear your head, and swap endless scrolling for fun offline adventures.
+      </p>
+    </div>
+
+    <!-- What All You Can Do Section -->
+    <div>
+      <h2 class="mb-3">What all you can do?</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <span class="step-badge">1</span>
+            <h3>Take a 1-Minute Breather</h3>
+            <p class="mb-3">
+              Follow a calming, animated breathing circle to slow your heart rate, quiet your mind, and break the reflex of reaching for your phone.
+            </p>
+            <label class="tag pill" for="p-tape">Try Breather →</label>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <span class="step-badge">2</span>
+            <h3>Pick From the Dopamine Menu</h3>
+            <p class="mb-3">
+              Not sure what to do without your phone? Browse fun offline ideas sorted by how much free time you have—whether it’s a quick 5-minute reset, a 30-minute hobby, or a 2-hour deep dive.
+            </p>
+            <label class="tag pill" for="p-menu">Open Menu →</label>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <span class="step-badge">3</span>
+            <h3>Earn XP &amp; Unlock Detox Plans</h3>
+            <p class="mb-3">
+              Tick the activities you have done and hit the milestones to unlock guided 4-day, 5-day, 6-day, and 7-day detox plans that help healthy habits stick and more.
+            </p>
+            <label class="tag pill" for="p-rewards">View Rewards →</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Members Section -->
+    <div>
+      <h2 class="mb-3">Team Members</h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-4">
+          <div class="team-pill"><span class="team-num">1</span><span>Avni Hari</span></div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="team-pill"><span class="team-num">2</span><span>Chhavi</span></div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="team-pill"><span class="team-num">3</span><span>Jaslagan Kaur</span></div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="team-pill"><span class="team-num">4</span><span>Mehak</span></div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="team-pill"><span class="team-num">5</span><span>Taniya</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center pt-3 border-top">
+      <p class="mb-0">🌿 <strong>Beyond Scroll</strong> — Digital Detox &amp; Focus Sanctuary</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. BREATHING PART ================= -->
+<section class="view" id="tape">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet text-center">
+    <h2>Take a deep breath</h2>
+    <p>Follow the circle. Four seconds for each step.</p>
+
+    <input type="checkbox" class="sw" id="pause" aria-label="Pause the breathing guide">
+
+    <div class="breath-orb" aria-hidden="true">
+      <span class="w1">Breathe in</span>
+      <span class="w2">Hold</span>
+      <span class="w3">Breathe out</span>
+    </div>
+
+    <label class="btn-tape" for="pause">
+      <span class="on-play">⏸ Pause</span>
+      <span class="on-pause">▶ Start again</span>
+    </label>
+
+    <div style="max-width:420px;margin:32px auto 0;text-align:left">
+      <input type="checkbox" class="sw" id="flip-breath" aria-label="Flip the card">
+      <label class="flip" for="flip-breath">
+        <span class="flipper">
+          <span class="face">Feeling calmer?</span>
+          <span class="face rear">Nice. Now go outside.</span>
+        </span>
+      </label>
+
+      <div class="paper-lines mt-4 p-3 rounded-3">
+        <label for="note" class="fw-bold d-block">One thing I noticed:</label>
+        <textarea id="note" placeholder="Write here…"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="next"><p>Ready for an offline adventure?</p><label class="btn-tape" for="p-menu">Dopamine Menu →</label></div>
+</section>
+
+<!-- ================= 3. DOPAMINE MENU ================= -->
+<section class="view" id="menu">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet">
+    <div>
+      <h2>🍽️ Dopamine Menu</h2>
+      <p>Think of this as a restaurant menu for your brain. Next time you reach for your phone out of habit, pick something here, enjoy it and add the XP to your total in XP &amp; Rewards.</p>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filter by time">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="5" aria-pressed="false">5 Minutes (+5 XP)</button>
+      <button class="chip" data-f="30" aria-pressed="false">30 Minutes (+20 XP)</button>
+      <button class="chip" data-f="120" aria-pressed="false">2 Hours (+50 XP)</button>
+    </div>
+
+    <div class="row g-3" id="cards"></div>
+  </div>
+  <div class="next"><p>How are you feeling right now?</p><label class="btn-tape" for="p-mood">Mood Check-in →</label></div>
+</section>
+
+<!-- ================= 4. MOOD CHECK-IN ================= -->
+<section class="view" id="mood">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet">
+    <h2>Mood Check-in</h2>
+    <p>How are you feeling right now? Pick a card (click the same card again for another note).</p>
+
+    <div class="mood-box">
+      <input class="sw" type="radio" name="mood" id="m1">
+      <input class="sw" type="radio" name="mood" id="m2">
+      <input class="sw" type="radio" name="mood" id="m3">
+      <input class="sw" type="radio" name="mood" id="m4">
+
+      <div class="row g-4 justify-content-center mt-2">
+        <div class="col-6 col-md-3 d-flex justify-content-center">
+          <label class="polaroid mood-sun" for="m1"><b>😊</b>Happy</label>
+        </div>
+        <div class="col-6 col-md-3 d-flex justify-content-center">
+          <label class="polaroid mood-sky" for="m2"><b>😌</b>Calm</label>
+        </div>
+        <div class="col-6 col-md-3 d-flex justify-content-center">
+          <label class="polaroid mood-mint" for="m3"><b>😴</b>Tired</label>
+        </div>
+        <div class="col-6 col-md-3 d-flex justify-content-center">
+          <label class="polaroid mood-rose" for="m4"><b>😟</b>Stressed</label>
+        </div>
+      </div>
+
+      <p class="quote-empty">Pick a card to see a note for you.</p>
+      <p class="quote" id="mood-quote" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="next"><p>Compare how your time feels</p><label class="btn-tape" for="p-versus">Digital vs Offline →</label></div>
+</section>
+
+<!-- ================= 5. DIGITAL VS OFFLINE ================= -->
+<section class="view" id="versus">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet">
+    <div>
+      <h2>Same hour. Very different feeling.</h2>
+      <p>An hour is an hour. But how you spend it decides how you feel afterwards. Which hour would you rather have?</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="vs">
+        <thead>
+          <tr><th>Area</th><th>Endless scrolling</th><th>Offline time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Focus</td><td>Attention breaks every few seconds</td><td>Deep, steady concentration</td></tr>
+          <tr><td>Energy</td><td>Tired and drained afterwards</td><td>Refreshed and active</td></tr>
+          <tr><td>Sleep</td><td>Late nights, restless sleep</td><td>Easier, deeper rest</td></tr>
+          <tr><td>Mood</td><td>Comparison and worry</td><td>Calm and satisfied</td></tr>
+          <tr><td>Memory</td><td>Little remains after an hour</td><td>You remember what you did</td></tr>
+          <tr><td>Relationships</td><td>Chatting with a screen</td><td>Real conversations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="next"><p>Check your unlocked plans</p><label class="btn-tape" for="p-rewards">XP &amp; Rewards →</label></div>
+</section>
+
+<!-- ================= 6. XP & REWARDS ================= -->
+<section class="view" id="rewards">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet">
+    <div>
+      <h2>Turn good habits into a game you want to win</h2>
+      <p>Every offline activity earns XP: 5 XP for 5 minutes, 20 XP for 30 minutes, 50 XP for 2 hours. Watch your points grow and unlock guided detox plans. Did something offline that is not on the menu? Add the points yourself.</p>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-4" style="background:var(--pine);color:var(--pine-ink)">
+      <div>
+        <span class="small text-uppercase opacity-75">Your Total Score</span>
+        <div class="fs-2 fw-black" style="color:var(--lamp)"><span id="xp-display">0</span> XP</div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <input type="number" id="custom-xp" min="1" max="500" placeholder="Add XP..." class="form-control" style="width:120px;border-radius:999px">
+        <button type="button" id="add-xp-btn" class="btn-tape py-1 px-3">+ Add XP</button>
+        <button type="button" id="reset-xp-btn" class="btn-tape py-1 px-3" style="background:var(--rose)">Reset</button>
+      </div>
+    </div>
+
+    <div class="row g-3" id="ms"></div>
+  </div>
+  <div class="next"><p>Flip for a thought &amp; reflect</p><label class="btn-tape" for="p-stories">Stories &amp; Flips →</label></div>
+</section>
+
+<!-- ================= 7. STORIES & FLIP CARDS ================= -->
+<section class="view" id="stories">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet">
+    <div>
+      <h2>Flip for a thought</h2>
+      <p>Tap a card to see the other side.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <input type="checkbox" class="sw" id="f1" aria-label="Flip card 1">
+        <label class="flip" for="f1"><span class="flipper"><span class="face">Your thumb called.</span><span class="face rear">It wants a day off.</span></span></label>
+      </div>
+      <div class="col-md-4">
+        <input type="checkbox" class="sw" id="f2" aria-label="Flip card 2">
+        <label class="flip" for="f2"><span class="flipper"><span class="face">Plot twist:</span><span class="face rear">The best content is outside your window.</span></span></label>
+      </div>
+      <div class="col-md-4">
+        <input type="checkbox" class="sw" id="f3" aria-label="Flip card 3">
+        <label class="flip" for="f3"><span class="flipper"><span class="face">Likes fade.</span><span class="face rear">Memories stay.</span></span></label>
+      </div>
+    </div>
+
+    <div class="challenge mt-4">
+      <p class="quote-text" id="q" aria-live="polite"></p>
+      <button type="button" class="btn-tape" id="nq">Show another thought</button>
+    </div>
+
+    <div class="paper-lines p-4 rounded-3 mt-4">
+      <h3>Your story comes next</h3>
+      <label for="story" class="d-block fw-bold">Write what you tried and how it felt.</label>
+      <textarea id="story" placeholder="Today I put my phone down and…"></textarea>
+    </div>
+  </div>
+  <div class="next"><p>Grab your ticket out of the scroll</p><label class="btn-tape" for="p-pass">Your Exit Pass →</label></div>
+</section>
+
+<!-- ================= 8. EXIT PASS ================= -->
+<section class="view" id="pass">
+  <label class="back" for="p-home">← Back to Home</label>
+  <div class="sheet pass-box">
+    <div>
+      <h2>Your exit pass</h2>
+      <p>Pick a ticket out of the scroll and get one small mission.</p>
+    </div>
+
+    <input type="radio" class="sw" name="pass" id="t1" aria-label="Ticket 1: Read">
+    <input type="radio" class="sw" name="pass" id="t2" aria-label="Ticket 2: Walk">
+    <input type="radio" class="sw" name="pass" id="t3" aria-label="Ticket 3: Eat">
+    <input type="radio" class="sw" name="pass" id="t4" aria-label="Ticket 4: Call">
+
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><label class="ticket" for="t1">📖<span>Read</span></label></div>
+      <div class="col-6 col-md-3"><label class="ticket" for="t2">🚶<span>Walk</span></label></div>
+      <div class="col-6 col-md-3"><label class="ticket" for="t3">🍽️<span>Eat</span></label></div>
+      <div class="col-6 col-md-3"><label class="ticket" for="t4">📞<span>Call</span></label></div>
+    </div>
+
+    <p class="mission mi1">Read five pages of a real book.</p>
+    <p class="mission mi2">Take a 5-minute walk with no screen.</p>
+    <p class="mission mi3">Enjoy your next meal phone-free.</p>
+    <p class="mission mi4">Call a friend instead of texting.</p>
+    <p class="mission-empty">Pick a ticket to get today’s mission.</p>
+    <p class="stamp">✔ Pass stamped. Go enjoy it!</p>
+  </div>
+  <div class="next"><p>All set to unplug?</p><label class="btn-tape" for="p-home">Back to Front Page →</label></div>
+</section>
+
+</main>
+
+<!-- STATUS BAR -->
+<div class="status" aria-live="polite">
+  <span>🌿 Beyond Scroll</span>
+  <span>·</span>
+  <span>Earned: <strong id="bar-xp">0 XP</strong></span>
+</div>
+
+<script>
+// Dopamine Menu Data
+var A = [
+  ["💧", "Hydrate & Stretch", "Drink a full glass of water and stretch your shoulders away from the desk.", 5],
+  ["🪟", "Window Gaze", "Look out a window at something far away for 5 minutes to rest your eyes.", 5],
+  ["🧹", "Quick Desk Reset", "Clear clutter off your table so your mind feels lighter.", 5],
+  ["🚶", "Screen-Free Walk", "Step outside for 30 minutes with no podcasts, music, or notifications.", 30],
+  ["📖", "Read a Real Book", "Dive into a physical book or magazine for half an hour.", 30],
+  ["🎨", "Sketch or Journal", "Put pen to paper—doodle, write thoughts, or plan your week.", 30],
+  ["🍳", "Cook From Scratch", "Prepare a meal or bake something delicious without checking your phone.", 120],
+  ["🚴", "Outdoor Sport or Cycle", "Get moving outside for two full hours of real-world energy.", 120],
+  ["🧩", "Deep Craft or Hobby", "Build a puzzle, play an instrument, or work on a hands-on project.", 120]
+];
+
+var XP = {5: 5, 30: 20, 120: 50};
+var PL = [
+  [4, 100, ["Phone-free evening meal", "30 minutes of reading", "Walk with no earphones", "Phone out of the bedroom"]],
+  [5, 150, ["Phone-free morning hour", "Journal for 10 minutes", "Cook something new", "Call a friend, do not text", "Early night, no screen"]],
+  [6, 200, ["No social media until noon", "Study in 25-minute blocks", "Evening walk", "Board game or sketching", "Digital sunset at 9 pm", "Plan tomorrow on paper"]],
+  [7, 300, ["Full phone-free morning", "Nature outing", "Read 40 pages", "Learn a small skill offline", "Meet someone in person", "Screen-free night routine", "Reflect on how you feel"]],
+  [8, 400, []]
+];
+
+var QS = [
+  "Attention is the most generous thing you can give yourself.",
+  "You don’t need a better phone. You need a longer pause.",
+  "The quiet you are looking for is not in your feed.",
+  "Small offline moments add up to a calmer life.",
+  "Today, be where your feet are."
+];
+
+var xp = 0, done = {};
+try {
+  xp = +localStorage.getItem("bs_xp") || 0;
+  done = JSON.parse(localStorage.getItem("bs_done") || "{}");
+} catch (e) {}
+
+function $(i) { return document.getElementById(i); }
+
+function save() {
+  try {
+    localStorage.setItem("bs_xp", xp);
+    localStorage.setItem("bs_done", JSON.stringify(done));
+  } catch (e) {}
+  updateXPUI();
+}
+
+function updateXPUI() {
+  if ($("xp-display")) $("xp-display").textContent = xp;
+  if ($("bar-xp")) $("bar-xp").textContent = xp + " XP";
+}
+
+function ms() {
+  var h = "";
+  PL.forEach(function(p) {
+    var o = xp >= p[1];
+    var title = ({4:'Reset',5:'Refresh',6:'Focus',7:'Champion',8:'Unplugged Legend'})[p[0]];
+    var desc = ({4:"A gentle first step.",5:"Build real momentum.",6:"Sharpen your mind.",7:"The full transformation.",8:"You have gone beyond the scroll."})[p[0]];
+    var listHtml = "";
+    if (o && p[2].length) {
+      listHtml = "<ol>" + p[2].map(function(item) { return "<li>" + item + "</li>"; }).join("") + "</ol>";
+    }
+    h += '<div class="col-md-6"><div class="card-item ms ' + (o ? 'open' : 'locked') + '">' +
+      '<span class="lock">' + (o ? '✅ Unlocked' : '🔒 Needs ' + p[1] + ' XP') + '</span>' +
+      '<h3>The ' + p[0] + '-day ' + title + '</h3>' +
+      (o ? '<p>' + desc + ' Plan unlocked!</p>' + listHtml : '<p>Keep earning XP to unlock this plan.</p>') +
+      '</div></div>';
+  });
+  $("ms").innerHTML = h;
+}
+
+function cards(f) {
+  var h = "";
+  A.forEach(function(a, i) {
+    if (f !== "all" && +f !== a[3]) return;
+    var x = XP[a[3]], d = done[i];
+    h += '<div class="col-md-4"><div class="card-item">' +
+      '<span class="ic" aria-hidden="true">' + a[0] + '</span>' +
+      '<span class="time-tag">' + (a[3] === 120 ? "2 hours" : a[3] + " minutes") + '</span>' +
+      '<h3>' + a[1] + '</h3>' +
+      '<p>' + a[2] + '</p>' +
+      '<div class="f"><b>+' + x + ' XP</b>' +
+      '<button type="button" class="btn-tape py-1 px-3" data-i="' + i + '" style="background:' + (d ? 'var(--sun)' : 'var(--accent)') + '">' +
+      (d ? '✔ Done' : 'Complete') + '</button></div></div></div>';
+  });
+  $("cards").innerHTML = h;
+}
+
+var cur = "all";
+cards(cur);
+ms();
+updateXPUI();
+
+$("cards").addEventListener("click", function(e) {
+  var b = e.target.closest("button[data-i]");
+  if (!b) return;
+  var i = b.dataset.i, x = XP[A[i][3]];
+  if (done[i]) {
+    delete done[i];
+    xp = Math.max(0, xp - x);
+  } else {
+    done[i] = 1;
+    xp += x;
+  }
+  save();
+  cards(cur);
+  ms();
+});
+
+document.querySelectorAll(".chip").forEach(function(c) {
+  c.onclick = function() {
+    document.querySelectorAll(".chip").forEach(function(k) { k.setAttribute("aria-pressed", "false"); });
+    c.setAttribute("aria-pressed", "true");
+    cur = c.dataset.f;
+    cards(cur);
+  };
+});
+
+$("add-xp-btn").onclick = function() {
+  var val = parseInt($("custom-xp").value, 10);
+  if (val > 0) {
+    xp += val;
+    $("custom-xp").value = "";
+    save();
+    ms();
+  }
+};
+
+$("reset-xp-btn").onclick = function() {
+  xp = 0;
+  done = {};
+  save();
+  cards(cur);
+  ms();
+};
+
+var qi = 0;
+$("q").textContent = QS[0];
+$("nq").onclick = function() {
+  qi = (qi + 1) % QS.length;
+  $("q").textContent = QS[qi];
+};
+
+// =====================================================================
+// MOOD CHECK-IN LOGIC
+// =====================================================================
+const moodQuotes = {
+  m1: [ // Happy
+    "Joy grows when you put the phone down and look up.",
+    "Share this good mood with someone face to face today.",
+    "Happy moments feel bigger when you are fully in them.",
+    "Let this smile be for you, not for a screen.",
+    "A good day is built from small offline moments like this one.",
+    "Notice what made you happy and do more of it."
+  ],
+  m2: [ // Calm
+    "Stay here. Breathe in slowly and let the day come to you.",
+    "Calm is not empty. It is where your best ideas wait.",
+    "Nothing to check, nothing to scroll. Just this moment.",
+    "Your mind is like water. Give it time to settle and it clears.",
+    "Quiet is a gift you can give yourself anytime.",
+    "Keep this peace with you as you go back to your day."
+  ],
+  m3: [ // Tired
+    "Rest is productive too. Take a screen-free break.",
+    "Close your eyes for two minutes. The feed can wait.",
+    "Tired means your body is asking for care. Listen to it.",
+    "Drink some water, stretch and let your eyes rest from the light.",
+    "You do not have to earn rest. You are allowed to take it.",
+    "A short pause now will give you better energy later."
+  ],
+  m4: [ // Stressed
+    "One slow breath at a time. This feeling will pass.",
+    "Put your phone down and name three things you can see.",
+    "You do not have to solve everything today. Pick one small step.",
+    "Scrolling will not fix this, but a short walk might help.",
+    "Your worth is not your to-do list.",
+    "Breathe in for four, hold for four, out for six. Repeat."
+  ]
+};
+
+const moodClicks = { m1: 0, m2: 0, m3: 0, m4: 0 };
+const moodQuoteEl = document.getElementById('mood-quote');
+
+document.querySelectorAll('.polaroid').forEach(card => {
+  card.addEventListener('click', () => {
+    const id = card.getAttribute('for');
+    const list = moodQuotes[id];
+    moodQuoteEl.textContent = '“' + list[moodClicks[id] % list.length] + '”';
+    moodClicks[id]++;
+
+    moodQuoteEl.classList.remove('pop');
+    void moodQuoteEl.offsetWidth;
+    moodQuoteEl.classList.add('pop');
+  });
+});
+
+// =====================================================================
+// FALLING LEAVES GENERATOR
+// =====================================================================
+const leavesContainer = document.querySelector('.leaves');
+const leafIcons = ['🍃', '🍂', '🌿'];
+for (let i = 0; i < 14; i++) {
+  const leaf = document.createElement('span');
+  const dur = 14 + Math.random() * 12;
+  leaf.className = 'leaf';
+  leaf.textContent = leafIcons[i % leafIcons.length];
+  leaf.style.left = (Math.random() * 96) + '%';
+  leaf.style.fontSize = (14 + Math.random() * 14) + 'px';
+  leaf.style.animationDuration = dur + 's';
+  leaf.style.animationDelay = (-Math.random() * dur) + 's';
+  leavesContainer.appendChild(leaf);
+}
+</script>
 </body>
 </html>
+
