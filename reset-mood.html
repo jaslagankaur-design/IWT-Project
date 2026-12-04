@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood Check-in | Beyond Scroll</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Page routes: the Mood Check-in page is checked, so it shows first -->
+<input class="route" type="radio" name="page" id="p-home">
+<input class="route" type="radio" name="page" id="p-mood" checked>
+<input class="route" type="radio" name="page" id="p-reset">
+
+<div class="bg" aria-hidden="true">
+  <i></i><i></i>
+</div>
+<!-- leaves layer sits IN FRONT of the pages (clicks pass through it) -->
+<div class="leaves" aria-hidden="true"></div>
+
+<header class="topbar">
+  <strong>Beyond Scroll</strong>
+  <nav>
+    <label for="p-home">Home</label>
+    <label for="p-mood">Mood Check-in</label>
+    <label for="p-reset">Daily Reset</label>
+  </nav>
+</header>
+
+<main class="stage">
+
+  <!-- Placeholder home page (teammate 1 replaces this) -->
+  <section class="view" id="home">
+    <div class="sheet">
+      <h2>Beyond Scroll</h2>
+      <p>Spend less time scrolling and more time living.</p>
+      <label class="btn-tape" for="p-mood">Check in with your mood</label>
+    </div>
+  </section>
+
+  <!-- MOOD CHECK-IN PAGE -->
+  <section class="view" id="mood">
+    <div class="sheet">
+      <label class="back" for="p-home">← Back</label>
+      <h2>Mood Check-in</h2>
+      <p>How are you feeling right now? Pick a card.</p>
+
+      <div class="mood-box">
+        <!-- hidden radios: must come BEFORE .row and the quotes -->
+        <input class="sw" type="radio" name="mood" id="m1">
+        <input class="sw" type="radio" name="mood" id="m2">
+        <input class="sw" type="radio" name="mood" id="m3">
+        <input class="sw" type="radio" name="mood" id="m4">
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-6 col-md-3 d-flex justify-content-center">
+            <label class="polaroid mood-sun" for="m1"><b>😊</b>Happy</label>
+          </div>
+          <div class="col-6 col-md-3 d-flex justify-content-center">
+            <label class="polaroid mood-sky" for="m2"><b>😌</b>Calm</label>
+          </div>
+          <div class="col-6 col-md-3 d-flex justify-content-center">
+            <label class="polaroid mood-mint" for="m3"><b>😴</b>Tired</label>
+          </div>
+          <div class="col-6 col-md-3 d-flex justify-content-center">
+            <label class="polaroid mood-rose" for="m4"><b>😟</b>Stressed</label>
+          </div>
+        </div>
+
+        <p class="quote-empty">Pick a card to see a note for you.</p>
+
+        <!-- filled by the script below; click the same card again for the next line -->
+        <p class="quote" id="quote" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY RESET PAGE -->
+  <section class="view" id="reset">
+    <div class="sheet">
+      <label class="back" for="p-home">← Back</label>
+      <h2>Daily Reset</h2>
+      <p>Tick off each sticky note as you finish it. Your focus bar fills as you go.</p>
+
+      <div class="notes">
+        <label class="stickie"><input class="chk c1" type="checkbox"><span>Drink enough water 💧</span></label>
+        <label class="stickie"><input class="chk c2" type="checkbox"><span>Spend 10 minutes outdoors 🌿</span></label>
+        <label class="stickie"><input class="chk c3" type="checkbox"><span>Clean your study desk 🧹</span></label>
+        <label class="stickie"><input class="chk c4" type="checkbox"><span>Take a break from your phone 📵</span></label>
+        <label class="stickie"><input class="chk c5" type="checkbox"><span>Read a few pages of a book 📖</span></label>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- STATUS BAR: must come AFTER the checkboxes so the counters can read them -->
+<div class="status" aria-live="polite">
+  <span>Focus <span class="focus-out"></span></span>
+  <span class="battery" aria-hidden="true">
+    <i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i>
+  </span>
+  <span>XP <span class="xp-bar"></span></span>
+</div>
+
+<script>
+  // 6 quotes per mood. Each click on the same card shows the next one,
+  // then it starts again from the first after the sixth click.
+  const quotes = {
+    m1: [ // Happy
+      "Joy grows when you put the phone down and look up.",
+      "Share this good mood with someone face to face today.",
+      "Happy moments feel bigger when you are fully in them.",
+      "Let this smile be for you, not for a screen.",
+      "A good day is built from small offline moments like this one.",
+      "Notice what made you happy and do more of it."
+    ],
+    m2: [ // Calm
+      "Stay here. Breathe in slowly and let the day come to you.",
+      "Calm is not empty. It is where your best ideas wait.",
+      "Nothing to check, nothing to scroll. Just this moment.",
+      "Your mind is like water. Give it time to settle and it clears.",
+      "Quiet is a gift you can give yourself anytime.",
+      "Keep this peace with you as you go back to your day."
+    ],
+    m3: [ // Tired
+      "Rest is productive too. Take a screen-free break.",
+      "Close your eyes for two minutes. The feed can wait.",
+      "Tired means your body is asking for care. Listen to it.",
+      "Drink some water, stretch and let your eyes rest from the light.",
+      "You do not have to earn rest. You are allowed to take it.",
+      "A short pause now will give you better energy later."
+    ],
+    m4: [ // Stressed
+      "One slow breath at a time. This feeling will pass.",
+      "Put your phone down and name three things you can see.",
+      "You do not have to solve everything today. Pick one small step.",
+      "Scrolling will not fix this, but a short walk might help.",
+      "Your worth is not your to-do list.",
+      "Breathe in for four, hold for four, out for six. Repeat."
+    ]
+  };
+
+  const clicks = { m1: 0, m2: 0, m3: 0, m4: 0 };
+  const quoteEl = document.getElementById('quote');
+
+  document.querySelectorAll('.polaroid').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.getAttribute('for');
+      const list = quotes[id];
+      quoteEl.textContent = '“' + list[clicks[id] % list.length] + '”';
+      clicks[id]++;
+
+      // replay the fade-in each time the line changes
+      quoteEl.classList.remove('pop');
+      void quoteEl.offsetWidth;
+      quoteEl.classList.add('pop');
+    });
+  });
+
+  // Falling leaves: 14 leaves with random position, size and speed.
+  // Negative delays mean the screen is already full of leaves when the page opens.
+  const bg = document.querySelector('.leaves');
+  const icons = ['🍃', '🍂', '🌿'];
+  for (let i = 0; i < 14; i++) {
+    const leaf = document.createElement('span');
+    const dur = 14 + Math.random() * 12;
+    leaf.className = 'leaf';
+    leaf.textContent = icons[i % icons.length];
+    leaf.style.left = (Math.random() * 96) + '%';
+    leaf.style.fontSize = (14 + Math.random() * 14) + 'px';
+    leaf.style.animationDuration = dur + 's';
+    leaf.style.animationDelay = (-Math.random() * dur) + 's';
+    bg.appendChild(leaf);
+  }
+</script>
+</body>
+</html>
