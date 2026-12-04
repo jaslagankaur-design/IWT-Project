@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pause Tape</title>
-<link href="common.css" rel="stylesheet">
-<link href="pause-exit.css" rel="stylesheet">
 <style>
 :root{--bgtop:#f4f3ea;--bg1:#e8ede3;--bg2:#d6dfd1;--ink:#2f3e34;--accent:#8fae8b;--sun:#ffe08a;--glow:111,160,105;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -77,3 +75,23 @@ main{position:relative;z-index:1;width:min(420px,100%)}
   // lines shown when you press Play
   var playLines = [
     'Playing again. Carry this calm with you.',
+    'Back to your day, a little lighter.',
+    'Go slow. Nothing is on fire.'
+  ];
+  var p = 0, q = 0;
+
+  box.addEventListener('change', function () {
+    if (box.checked) {
+      msg.textContent = pauseLines[p];
+      p = (p + 1) % pauseLines.length;
+    } else {
+      msg.textContent = playLines[q];
+      q = (q + 1) % playLines.length;
+    }
+    msg.classList.remove('show');
+    void msg.offsetWidth;
+    msg.classList.add('show');
+  });
+</script>
+</body>
+</html>
